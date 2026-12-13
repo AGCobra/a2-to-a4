@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; script-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Print an A2 poster on six A4 sheets | Free PDF tiler</title>
+<meta name="description" content="Create a six-page PDF for a full-size A2 poster. Use A4 paper, 5 mm printer margins and at least 10 mm overlap. JPEG, PNG and WebP stay on your device.">
+<link rel="canonical" href="https://agcobra.github.io/a2-to-a4/">
+<style>
+body{margin:2em auto;padding:0 1em;max-width:42em;font:1.08rem/1.5 system-ui;color:#172839}
+h1,h2{line-height:1.15;letter-spacing:-.025em}h2{margin-top:1.5em}
+fieldset{margin:1.6em 0;padding:1em;border:1px solid #93afa8;min-width:0}
+input,select,button{font:inherit;max-width:100%}input{display:block}
+label,button,output,canvas{display:block;margin:0 0 1em}button{background:#075d50;color:white;padding:.5em 1em;border:0;border-radius:.25em;cursor:pointer}button[disabled]{opacity:.55;cursor:default}
+canvas{max-width:100%;height:auto;border:1px solid #678}a{color:#075d50}[hidden]{display:none}
+</style>
+<script defer src="pdf.js"></script>
+<script defer src="tile.js"></script>
+</head>
+<body>
+<main>
+<h1>Print an A2 poster on six A4 sheets</h1>
+<p>Choose a picture to make a six-page PDF. Each A4 sheet has at least 5 mm of margin and 10 mm of overlap with its neighbors. Your picture stays in this browser.</p>
+<fieldset>
+<legend>Make the poster</legend>
+<label>JPEG, PNG or WebP · up to 25 MB
+<input id="picture" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label>Image placement
+<select id="mode"><option value="fit">Keep the whole picture</option><option value="fill">Crop to fill A2</option></select></label>
+<canvas id="preview" hidden width="420" height="594" aria-label="Preview with six numbered sheets. The seam shifts near the center."></canvas>
+<output id="status" aria-live="polite">Landscape pictures rotate to fit the poster.</output>
+<button type="button" id="save" disabled>Download six-page PDF</button>
+<noscript>Enable JavaScript to use the file converter or follow the manual crop guide below.</noscript>
+</fieldset>
+<h2>Print at actual size</h2>
+<p><a href="a2-on-six-a4.pdf">Print the sheet map, crop list and 50 mm scale check (PDF)</a></p>
+<ol>
+<li>Choose A4, single-sided, automatic orientation and 100% scale. Turn off “Fit to page.”</li>
+<li>Print page 1 first and check the 50 mm line with a ruler. The outline must be visible on all four edges.</li>
+<li>Trim the gray borders. Stack sheets 1, 2 and 3 down the left. Stack 4, 5 and 6 down the right. Match the repeated picture before taping. The overlap widens to 40 mm in the middle.</li>
+</ol>
+<h2>Why six sheets?</h2>
+<p>An A2 poster is 420 × 594 mm. With 5 mm margins an A4 sheet can cover at most 287 mm of either long edge. Each edge needs three sheets. No single aligned sheet can reach both edges. Offsetting the seams fits the poster onto those six sheets. A regular landscape grid needs eight.</p>
+<p>Output is a 2,520 × 3,564 pixel JPEG on six PDF pages. Small inputs may look soft. White fills any empty space. Transparent areas print white.</p>
+<p><a href="https://poster-tile-planner.vercel.app/a2-on-a4">Manual crop coordinates and diagram</a> · <a href="https://github.com/AGCobra/a2-to-a4">Download the code for offline use</a></p>
+</main>
+</body>
+</html>
